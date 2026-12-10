@@ -60,7 +60,7 @@ def create_wordcloud(selected_user,df):
 
 def most_common_words(selected_user, df):
 
-    f = open('stop_hinglish.txt','r')
+    f = open(os.path.join(os.path.dirname(__file__),'stop_hinglish.txt'),'r',encoding='utf-8')
     stop_words = f.read()
 
     if selected_user != 'Overall':
