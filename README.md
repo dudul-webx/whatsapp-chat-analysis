@@ -4,7 +4,7 @@ A WhatsApp Chat Analysis System using Python and Streamlit.
 
 ## Live Demo
 
-[Launch App](https://your-app-name.streamlit.app)
+[Launch App](YOUR_STREAMLIT_APP_URL)
 
 ## Features
 
