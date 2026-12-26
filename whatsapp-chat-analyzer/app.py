@@ -139,24 +139,24 @@ if uploaded_file is not None:
         st.pyplot(fig)
         plt.close(fig)
 
-        # emoji analysis
+       # emoji analysis
         emoji_df = helper.emoji_helper(selected_user, df)
-
+        
         st.title("Emoji Analysis")
         st.dataframe(emoji_df)
-
-        fig, ax = plt.subplots(figsize=(6, 6))
-
-        ax.pie(
-            emoji_df[1],
-            labels=None,
-            autopct='%1.1f%%',
-            startangle=90,
-            wedgeprops={'edgecolor': 'white'}
+        
+        emoji_df.columns = ['emoji', 'count']
+        
+        fig = px.pie(
+            emoji_df,
+            values='count',
+            names='emoji',
+            title='Emoji Distribution'
         )
-
-        ax.axis('equal')
-        fig.tight_layout()
-
-        st.pyplot(fig)
-        plt.close(fig)
+        
+        fig.update_traces(
+            textposition='inside',
+            textinfo='percent'
+        )
+        
+        st.plotly_chart(fig, use_container_width=True)
