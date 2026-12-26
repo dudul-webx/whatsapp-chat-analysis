@@ -125,6 +125,16 @@ if uploaded_file is not None:
         with col1:
             st.dataframe(emoji_df)
         with col2:
-            fig.ax = plt.subplots()
-            ax.pie(emoji_df[1], labels=emoji_df[0], autopct = '%1.1f%%')
+           fig, ax = plt.subplots(figsize=(6, 6))
+
+            ax.pie(
+                emoji_df[1],
+                labels=None,
+                autopct='%1.1f%%',
+                startangle=90
+            )
+            
+            ax.axis('equal')
+            
             st.pyplot(fig)
+            plt.close(fig)
