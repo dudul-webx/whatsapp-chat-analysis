@@ -51,7 +51,7 @@ def create_wordcloud(selected_user,df):
         for word in message.lower().split():
             if word not in stop_words:
                 y.append(word)
-        return "".join(y)
+        return " ".join(y)
 
     wc = WordCloud(width=500,height=500,min_font_size=10,background_color='white')
     temp['message'] = temp['message'].apply(remove_stop_words)
